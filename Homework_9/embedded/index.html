@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embedded Hardware Simulation Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/embedded/style.css">
+</head>
+<body>
+  <div class="embedded-wrapper">
+    <!-- Top Nav -->
+    <nav class="top-nav-bar">
+      <a href="/" class="back-pill-btn">&larr; Back to Home</a>
+      <div class="terminal-status-indicator">
+        <span class="pulse-dot"></span>
+        <span class="status-text">ESP32 SIMULATION ONLINE</span>
+      </div>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <!-- Header Section -->
+      <header class="stage-header">
+        <div class="pill-badge">CS CRP &bull; HARDWARE EMBEDDED MODULE</div>
+        <h1 class="stage-title">ESP32 Arcade &bull; Embedded Simulation</h1>
+        <p class="stage-subtitle">Interactive Wokwi Hardware Simulation &bull; Microcontroller Logic &bull; Real-Time Reflex Duel</p>
+      </header>
+
+      <!-- Section 1: Live Wokwi Simulation Embed + Robust Fallback -->
+      <section class="section-card embed-card">
+        <div class="card-header-bar">
+          <div class="header-left">
+            <span class="pulse-indicator"></span>
+            <h2>Wokwi Simulation Workspace</h2>
+          </div>
+          <div class="header-actions">
+            <a href="https://wokwi.com/projects/481954658337127425" target="_blank" rel="noopener noreferrer" class="external-pill-btn">
+              <span>Open on Wokwi &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="section-lead">
+          Interact with the live microcontroller simulation below. If your browser or network restricts external iframe embeds, use the dedicated fallback controls and direct launcher.
+        </p>
+
+        <!-- Primary Embed Container (16:9 Aspect Ratio) -->
+        <div class="embed-stage-container">
+          <div class="window-nav-bar">
+            <div class="window-controls">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="window-address-bar">
+              <span class="lock-icon">🔒</span>
+              <span class="address-text">https://wokwi.com/projects/481954658337127425</span>
+            </div>
+            <button id="toggle-fallback-btn" class="toggle-view-btn" title="Toggle between Iframe and Screenshot">
+              Switch View
+            </button>
+          </div>
+
+          <!-- Iframe with Sandbox and Event Listeners -->
+          <div class="frame-viewport">
+            <iframe 
+              id="wokwi-frame" 
+              src="https://wokwi.com/projects/481954658337127425?embed=1" 
+              title="Wokwi ESP32 Arcade Simulation" 
+              loading="lazy"
+              allow="autoplay; camera; microphone"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            ></iframe>
+
+            <!-- Fallback View Overlay / Block -->
+            <div id="wokwi-fallback" class="fallback-overlay hidden">
+              <div class="fallback-inner">
+                <img src="assets/wokwi-fallback.png" alt="Wokwi ESP32 Simulation Screenshot" class="fallback-img">
+                <div class="fallback-caption">
+                  <div class="caption-text">
+                    <strong>Wokwi Standby Snapshot:</strong> Direct iframe rendering paused or restricted by browser security policies.
+                  </div>
+                  <a href="https://wokwi.com/projects/481954658337127425" target="_blank" rel="noopener noreferrer" class="launch-wokwi-btn">
+                    Launch Full Simulation on Wokwi &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Short Demo Video -->
+      <section class="section-card demo-card">
+        <div class="card-header-bar">
+          <div class="header-left">
+            <span class="header-icon">🎬</span>
+            <h2>Physical Demo &amp; Execution Preview</h2>
+          </div>
+          <span class="badge-tag">MP4 RECORDING</span>
+        </div>
+        <p class="section-lead">
+          Watch the live physical execution of the multi-LED reaction duel and Simon game sequences running on the microcontroller setup in real time:
+        </p>
+        <div class="video-container">
+          <video controls autoplay muted loop playsinline class="demo-video">
+            <source src="assets/demo.mp4" type="video/mp4">
+            Your browser does not support HTML5 video streaming. Please view the recording directly via assets/demo.mp4.
+          </video>
+        </div>
+      </section>
+
+      <!-- Section 3: "How It Works" & Circuit Diagram -->
+      <section class="section-card architecture-card">
+        <div class="card-header-bar">
+          <div class="header-left">
+            <span class="header-icon">⚡</span>
+            <h2>How It Works &amp; Hardware Circuitry</h2>
+          </div>
+          <span class="badge-tag">SCHEMATIC &amp; ARCHITECTURE</span>
+        </div>
+
+        <div class="how-it-works-grid">
+          <!-- Step-by-Step Logic Breakdown -->
+          <div class="logic-flow">
+            <h3>System Logic &amp; Operational Flow</h3>
+            <ol class="flow-list">
+              <li>
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <strong>Inputs &amp; Pushbuttons:</strong> Four pushbuttons (<code>BTN1</code>–<code>BTN4</code>) with internal pull-up/pull-down resistors feed immediate interrupt and debounced input events into the ESP32 GPIO channels.
+                </div>
+              </li>
+              <li>
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <strong>Processing &amp; Mode State Machine:</strong> The ESP32 logic controller implements dual gaming engines: a high-precision millisecond <em>Reflex Duel</em> (measuring human reaction times with false-start detection) and a progressive <em>Simon Memory Game</em>.
+                </div>
+              </li>
+              <li>
+                <div class="step-num">3</div>
+                <div class="step-content">
+                  <strong>Outputs &amp; Optical Arrays:</strong> Six current-limiting resistor-buffered LEDs (Red, Green, Blue, Yellow, Orange, White) act as dynamic target indicators, countdown strobes, and winner announcement displays.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Circuit Diagram & Hardware Visualizer -->
+          <div class="circuit-visualizer">
+            <h3>ESP32 Wiring &amp; Breadboard Diagram</h3>
+            <div class="diagram-frame">
+              <img src="assets/circuit-diagram.png" alt="ESP32 Arcade Reflex Duel Circuit Diagram" class="diagram-img">
+            </div>
+            <p class="diagram-note">
+              Pinout: GPIOs wire to <code>BTN1-4</code>, <code>LED1-6</code> with 220&Omega; current-limiting resistors connected to Ground (GND) and 3.3V power rails.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Pushing Technology to Its Full Extent (2-3 Sentences) -->
+      <section class="section-card reflection-card">
+        <div class="card-header-bar">
+          <div class="header-left">
+            <span class="header-icon">🚀</span>
+            <h2>Pushing the Technology to Its Full Extent</h2>
+          </div>
+        </div>
+        <div class="reflection-quote-box">
+          <p>
+            This project pushes low-power hardware and web integration to its full extent by pairing rapid, bidirectional Bluetooth 4 (BLE) communication with real-time reaction-time tracking and live telemetry feedback. By streaming low-latency packets back and forth over BT4 while logging and highlighting the user's highest (slowest) reaction time alongside additional interactive features, the system turns a simple circuit into a responsive, data-driven experience.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 5: Mandatory Concept Statement -->
+      <footer class="concept-statement-card">
+        <p>The Embedded Module showcases physical computing simulations and multimedia streaming integrated directly into the unified Flask portal, providing high-precision hardware demonstrations alongside client-side resilience and fallback recovery.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="/embedded/script.js"></script>
+</body>
+</html>
